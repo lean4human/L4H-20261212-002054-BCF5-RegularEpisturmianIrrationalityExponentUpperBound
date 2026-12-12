@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-002054-BCF5-RegularEpisturmianIrrationalityExponentUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $b\\ge 2$ be an integer and let $t=t_1t_2\\cdots$ be a one-sided word over the base-$b$ digits. The real number defined by this expansion is\n$$\\xi_{t,b}=\\sum_{n\\ge 1}\\frac{t_n}{b^n}.$$\n\nLet $\\Delta=y_1y_2\\cdots$ be a directive word over these digits. For a finite word $w$, write $w^{(+)}$ for the shortest palindrome with prefix $w$. Define $u_0=\\varepsilon$ and $u_{k+1}=(u_k y_{k+1})^{(+)}$ for $k\\ge 0$. The limit of these nested prefixes is the standard episturmian word $c_\\Delta$. The word $t$ is episturmian with directive word $\\Delta$ if it has the same finite contiguous factors as $c_\\Delta$. Write the directive word in maximal constant runs as $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$. The lengths $a_k\\ge 1$ are the partial quotients. The word is regular of period $d\\ge 2$ when $x_1,\\ldots,x_d$ are pairwise distinct and $x_{k+d}=x_k$ for every $k\\ge 1$.\n\nThe irrationality exponent $\\mu(\\xi)$ is the supremum of the real $\\rho$ for which $|\\xi-p/q|<q^{-\\rho}$ holds for infinitely many reduced rationals $p/q$ with $q>0$. The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum of the real $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/(|U|+|V|)\\ge\\rho$. Here $U$ and $V$ are finite words, $V\\ne\\varepsilon$, and $V^e$ is a prefix of $VV\\cdots$ of length at least $|V|$. Both suprema can take the value $+\\infty$.\n\nProposition 7.3 gives the upper bound $(2K+1)^3(\\operatorname{dio}(t)+1)$ when the number of length-$n$ factors is at most $Kn$ for all sufficiently large $n$, with $K$ an integer. For a regular word of period $d$, the number of factors is $(d-1)n+1$, so $d$ is the least admissible $K$.\n\nFind and prove an explicit improved upper bound $U_b(t)$, which may use the directive data of $t$, for every such regular episturmian word with bounded partial quotients and every allowed base. The estimate must satisfy\n$$\\mu(\\xi_{t,b})\\le U_b(t)<(2d+1)^3\\bigl(\\operatorname{dio}(t)+1\\bigr).$$\n\nFor period two, the equality $\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$ is known. The requested estimate must also cover the higher periods.",
+          "title": "Improving the irrationality exponent bound for regular episturmian words with bounded partial quotients",
+          "value": "A sharper bound would quantify how well a real number with a regular episturmian digit expansion can be approximated by rationals."
+        },
+        "zh": {
+          "statement": "设 $b\\ge 2$ 为整数，$t=t_1t_2\\cdots$ 是由 $b$ 进制数字组成的单侧无限词。该数字展开定义实数\n$$\\xi_{t,b}=\\sum_{n\\ge 1}\\frac{t_n}{b^n}.$$\n\n设 $\\Delta=y_1y_2\\cdots$ 是由这些数字组成的指令词。对有限词 $w$，以 $w^{(+)}$ 表示以 $w$ 为前缀的最短回文。令 $u_0=\\varepsilon$，并对 $k\\ge 0$ 令 $u_{k+1}=(u_k y_{k+1})^{(+)}$。这些逐步延长的前缀的极限是标准上斯图姆词 $c_\\Delta$。如果 $t$ 与 $c_\\Delta$ 的有限连续因子集合相同，就称 $t$ 是指令词为 $\\Delta$ 的上斯图姆词。把指令词按极大的同字母连续段写成 $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$。段长 $a_k\\ge 1$ 称为部分商。如果 $x_1,\\ldots,x_d$ 两两不同且对每个 $k\\ge 1$ 都有 $x_{k+d}=x_k$，就称该词为周期 $d\\ge 2$ 的规则上斯图姆词。\n\n无理性指数 $\\mu(\\xi)$ 是使 $|\\xi-p/q|<q^{-\\rho}$ 对无穷多个既约有理数 $p/q$ 成立的实数 $\\rho$ 的上确界，其中 $q>0$。丢番图指数 $\\operatorname{dio}(t)$ 是使 $t$ 有任意长的前缀 $UV^e$ 满足 $|UV^e|/(|U|+|V|)\\ge\\rho$ 的实数 $\\rho$ 的上确界。这里 $U$ 和 $V$ 是有限词，$V\\ne\\varepsilon$，而 $V^e$ 是 $VV\\cdots$ 中长度至少为 $|V|$ 的前缀。两个上确界都允许取值 $+\\infty$。\n\n命题 7.3 给出的上界为 $(2K+1)^3(\\operatorname{dio}(t)+1)$，其条件是存在整数 $K$，使所有充分大的 $n$ 对应的长度为 $n$ 的因子数至多为 $Kn$。周期为 $d$ 的规则词有 $(d-1)n+1$ 个长度为 $n$ 的因子，因此最小的可用整数 $K$ 为 $d$。\n\n对部分商有界的每个此类规则上斯图姆词及每个允许的基数，给出并证明一个明确的改进上界 $U_b(t)$。估计式可以使用该词的指令数据，并须满足\n$$\\mu(\\xi_{t,b})\\le U_b(t)<(2d+1)^3\\bigl(\\operatorname{dio}(t)+1\\bigr).$$\n\n周期为二时，等式 $\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$ 已知。所求估计还须覆盖更高周期。",
+          "title": "改进部分商有界的规则上斯图姆词的无理性指数上界",
+          "value": "更精细的上界能量化规则上斯图姆数字展开所定义的实数可被有理数逼近的程度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jarkko Peltomäki"
+        ],
+        "locator": "Section Eight, Problem Eight dot Eight, printed page forty-six of the third arXiv version.",
+        "path": "README.md",
+        "prior_credit": "Peltomäki states the general comparison in Proposition Seven dot Three, citing Adamczewski and Bugeaud. His Theorem Seven dot Five gives finiteness for regular words with bounded partial quotients. Bugeaud and Kim obtain the exact equality for Sturmian words, quoted in Proposition Seven dot Six.",
+        "revision": "8944d867405f5587590067c2f1fcb9e75f7b0a50",
+        "sha256": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd"
+      },
+      "state": "preparing",
+      "target_digest": "09e63140a6f79a88ae19f916c9fedffa8c0ca7d7f594a811e0e848d9ca43d270"
+    }
+  }
 }
