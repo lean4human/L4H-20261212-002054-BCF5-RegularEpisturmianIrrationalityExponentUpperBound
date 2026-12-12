@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Base two is included. At each legal base a convergent geometric series bounds the digit series.",
+      "clause": "digit-expansion",
+      "conclusion": "The value of the real series is the input of the irrationality exponent in the upper bound.",
+      "definitions": "The sum begins with the first fractional digit. The zero-based Lean index raises the base to the successor of the index.",
+      "dependencies": "Real summation uses actual digit values. Their finite range and the base guard ensure convergence.",
+      "hypotheses": "The base guard requires at least two. The finite digit type makes each digit a natural number below the base.",
+      "nonvacuity": "The source Fibonacci word supplies a binary example. The Tribonacci word supplies an example in base three.",
+      "quantifiers": "The proposition takes every natural base and every one-sided digit stream at that base.",
+      "scope_and_credit": "Peltomäki defines this real in Definition Seven dot Two for every compatible integer base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The manuscript starts central words at zero. Shifting the paper index back by one aligns the empty word and all later terms.",
+      "clause": "palindromic-closure",
+      "conclusion": "The nested central words specify the standard episturmian word used for the factor language.",
+      "definitions": "A closure extends its prefix, equals its reversal and has length at most that of every palindromic extension of that prefix.",
+      "dependencies": "Each step appends a digit before closure and increases the length by at least one. The nested words determine an infinite limit.",
+      "hypotheses": "The central sequence starts empty and takes a closure after appending each successive directive digit.",
+      "nonvacuity": "Appending the reversal gives a palindromic extension. At minimum length, the prefix and its reflection determine the extension uniquely.",
+      "quantifiers": "The directive and central words range over the stated function types. The closure condition applies at every step.",
+      "scope_and_credit": "The closure construction follows Section Three of Peltomäki on printed pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty factor satisfies both predicates. Each nonempty finite factor of the limit lies in some sufficiently long central word.",
+      "clause": "factor-language",
+      "conclusion": "The language of the limit word equals the union of the factor languages of the central words.",
+      "definitions": "One occurrence compares the successive digits over the word length. A central occurrence is a concatenation with an initial and a final list.",
+      "dependencies": "The identification uses the nesting and unbounded lengths of the central words and the finite position of any factor.",
+      "hypotheses": "The hypothesis equates the two occurrence predicates in both directions at line thirty-six.",
+      "nonvacuity": "Taking the limit itself gives the required language equality in the Fibonacci and Tribonacci examples.",
+      "quantifiers": "The language equality is tested on every finite word over the base digit alphabet.",
+      "scope_and_credit": "Section Three on printed page five defines episturmian membership by equality with the standard word’s factor language.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last letter of the cycle differs from the first. The initial run begins at position zero.",
+      "clause": "regular-directive",
+      "conclusion": "The directive consists of its maximal constant runs, whose letters repeat in a fixed cycle.",
+      "definitions": "A run starts at the sum of the preceding lengths. The first cycle consists of pairwise distinct symbols.",
+      "dependencies": "Positive run lengths make the starts unbounded. The run assignments therefore cover all positions of the directive.",
+      "hypotheses": "The period is at least two. Positive lengths and the distinct cycle letters ensure adjacent runs have different letters.",
+      "nonvacuity": "The alternating cycle of two digits exists with all lengths one. The same is true for the three-digit cycle.",
+      "quantifiers": "The period is fixed for each instance. The recurrence of the run letters and the run assignments hold at all indices.",
+      "scope_and_credit": "Equation Two and Definition Three dot Four give the run and regularity conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer bound on positive lengths is itself positive and can be represented as a natural number.",
+      "clause": "uniform-partial-quotients",
+      "conclusion": "The improved estimate is required on each regular instance with this boundedness property.",
+      "definitions": "The partial quotient is the length of a maximal constant run in the compressed directive.",
+      "dependencies": "The run assignment uses the same sequence. Theorem Six dot Six gives finiteness of the Diophantine exponent under this condition.",
+      "hypotheses": "The guard demands both a positive run length and the same upper bound at every index.",
+      "nonvacuity": "The Fibonacci and Tribonacci directives have every partial quotient equal to one.",
+      "quantifiers": "One natural number is required to bound the lengths at all indices of the instance.",
+      "scope_and_credit": "The bounded partial-quotient restriction is part of Peltomäki’s Problem Eight dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Period one covers constant tails. A tail may start at any natural index.",
+      "clause": "aperiodicity",
+      "conclusion": "The assumption keeps the domain of the source throughout its treatment of episturmian words and general exponent comparison.",
+      "definitions": "Aperiodicity is the absence of any ultimately periodic tail in the digit word.",
+      "dependencies": "The source characterizes eventual periodicity by eventual constancy of the directive. The regular cycle repeats at least two letters indefinitely.",
+      "hypotheses": "The period parameter in the excluded condition is strictly positive, as in the definition of a nonempty repeating block.",
+      "nonvacuity": "The Fibonacci directive is never eventually constant, so its episturmian word is aperiodic by the source criterion.",
+      "quantifiers": "No natural tail start and positive period make the period identity hold at every later index.",
+      "scope_and_credit": "The domain restriction follows Sections Two and Three and Proposition Seven dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Threshold zero has infinitely many approximants within distance one. Removing negative thresholds preserves the supremum.",
+      "clause": "irrationality-exponent",
+      "conclusion": "The supremum of admissible thresholds in the extended nonnegative reals is the irrationality exponent of the digit real.",
+      "definitions": "Lean rationals have a canonical positive reduced denominator. The power uses the negative of the threshold as its real exponent.",
+      "dependencies": "The rational embedding, reduced denominator, and real power express the error test in Definition Seven dot One.",
+      "hypotheses": "The absolute error bound is strict. The thresholds in the code range over the nonnegative reals.",
+      "nonvacuity": "Rational density supplies infinitely many distinct rationals in the open interval of radius one.",
+      "quantifiers": "A qualifying threshold must admit infinitely many distinct rational approximants.",
+      "scope_and_credit": "Peltomäki uses this standard exponent before formulating Problem Eight dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial word can be empty. The denominator is positive, and the extended supremum allows infinity.",
+      "clause": "diophantine-exponent",
+      "conclusion": "The admissible ratio is the total prefix length divided by the initial length plus the length of one period.",
+      "definitions": "The three lengths are those of the initial word, one period block, and the suffix obtained by repeating that block.",
+      "dependencies": "The length bounds and modular indexing realize precisely the fractional powers allowed in the source.",
+      "hypotheses": "The period is positive. The repeated part contains at least one full period and every position agrees with its position modulo the period.",
+      "nonvacuity": "An arbitrarily long prefix can be the repeat block itself, giving ratio one and justifying restriction to nonnegative thresholds.",
+      "quantifiers": "For every natural length demand a qualifying threshold has a witness prefix at least that long.",
+      "scope_and_credit": "Definition One dot One and Section Two specify the exponent and fractional powers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The regular period as coefficient works at every positive length. The benchmark is finite by Theorem Six dot Six.",
+      "clause": "strict-benchmark",
+      "conclusion": "The witness lies strictly below the strongest benchmark based on the integer coefficient in Proposition Seven dot Three.",
+      "definitions": "The benchmark substitutes the period into the cubic expression from the general factor-complexity comparison.",
+      "dependencies": "Theorem Seven dot Five states the exact factor count and uses Theorem Six dot Six for finiteness.",
+      "hypotheses": "The exact factor count for a regular word makes any smaller integer complexity coefficient fail at large lengths.",
+      "nonvacuity": "The same comparison applies at period two, where the exact exponent equality gives an improving bound.",
+      "quantifiers": "For every admissible instance the strict inequality uses that instance’s period and Diophantine exponent.",
+      "scope_and_credit": "The general comparison is prior work cited by Peltomäki. Its least allowed integer coefficient interprets the benchmark of Problem Eight dot Eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The left comparison permits equality. The right comparison is strict. Periods greater than two are in scope along with period two.",
+      "clause": "global-upper-bound",
+      "conclusion": "The value is at least the irrationality exponent and strictly below the benchmark at the regular period.",
+      "definitions": "The function depends on the base, period, digit word and directive data. Its finite nonnegative real value is coerced to the extended reals.",
+      "dependencies": "Lean verifies the witness inequalities. The written solution supplies an explicit estimate as required by the frozen manuscript.",
+      "hypotheses": "The inequalities are required whenever the base, regularity, boundedness, closure, language equality and aperiodicity conditions hold.",
+      "nonvacuity": "The Fibonacci and Tribonacci cases give admissible instances with all partial quotients one at different periods.",
+      "quantifiers": "A single function is quantified before the arbitrary base, period, word, directive, run lengths and central sequence.",
+      "scope_and_credit": "Problem Eight dot Eight is Peltomäki’s distinct upper-bound question. Bugeaud and Kim’s result in Proposition Seven dot Six covers period two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6e36412f091f14dfe9b30a932e3c65e844cfc53de06852c1b6c858857b081029",
+  "repository": "lean4human/L4H-20261212-002054-BCF5-RegularEpisturmianIrrationalityExponentUpperBound",
+  "reviewer_operation": "site-review-bDugR9xBgClaJ8q5eAVp9PCs8tTDHMbuyZX_JfdWXr4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit follows the full independently posed Problem Eight dot Eight through the digit real, central words, factor language, regular directive, bounded runs, aperiodicity, both exponent definitions, the benchmark, and both inequalities. Every compatible base and regular period remain in scope. The formal witness satisfies the two comparisons. The frozen manuscript requires that the solver supply an explicit estimate.",
+  "source_digest": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd",
+  "target_id": "proposition"
+}
