@@ -24,6 +24,30 @@
           "value": "更精细的上界能量化规则上斯图姆数字展开所定义的实数可被有理数逼近的程度。"
         }
       },
+      "review": {
+        "boundary_cases": "The lowest period and base are two. The initial word can be empty and the period block is nonempty. The central-word indexing shift and dropping negative thresholds preserve the definitions.",
+        "correspondence": {
+          "conclusion": "A finite upper estimate must dominate the irrationality exponent and be strictly below the cubic comparison with the period substituted.",
+          "correspondence": "The source starts its central-word index at one. The manuscript and target start at zero. The finite digit type realizes the actual digit values, and modular indexing expresses an initial word followed by a fractional power.",
+          "definitions": "The target implements the digit real, iterative palindromic closure, factor language, compressed regular directive, partial quotients and both exponents.",
+          "hypotheses": "Every compatible integer base and every aperiodic episturmian digit word with a regular directive of period at least two and one bound on all positive partial quotients are covered.",
+          "reviewer": "site-review-bDugR9xBgClaJ8q5eAVp9PCs8tTDHMbuyZX_JfdWXr4",
+          "scope": "The witness may depend on the digit word and directive data. Lean checks existence of a single witness function satisfying both inequalities on the domain. The frozen manuscript asks the solver to supply an explicit estimate.",
+          "source_statement": "Peltomäki asks in Problem Eight dot Eight for an upper bound for the irrationality exponent of a regular episturmian word with bounded partial quotients that improves Proposition Seven dot Three."
+        },
+        "dependencies": "The original question uses Proposition Seven dot Three as benchmark. Theorems Six dot Six and Seven dot Five give finiteness and the factor count. Proposition Seven dot Six supplies the known period-two case.",
+        "domains": "Bases, periods and run lengths are natural numbers. Digits have values below the base. Approximation uses real error and reduced rationals. The exponents allow infinity.",
+        "evidence": {
+          "audit_sha256": "64c237df442040dad313050323b28962d54bbd1eefe0ba3e540efbae7fd0224e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6e36412f091f14dfe9b30a932e3c65e844cfc53de06852c1b6c858857b081029"
+        },
+        "nonvacuity": "Fibonacci and Tribonacci are source examples of periods two and three with every partial quotient equal to one in bases two and three, respectively.",
+        "preparer": "site-publication-8944d867405f5587590067c2f1fcb9e75f7b0a50",
+        "reviewer": "site-review-bDugR9xBgClaJ8q5eAVp9PCs8tTDHMbuyZX_JfdWXr4",
+        "source_sha256": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd",
+        "target_digest": "09e63140a6f79a88ae19f916c9fedffa8c0ca7d7f594a811e0e848d9ca43d270"
+      },
       "source": {
         "authors": [
           "Jarkko Peltomäki"
@@ -34,7 +58,7 @@
         "revision": "8944d867405f5587590067c2f1fcb9e75f7b0a50",
         "sha256": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "09e63140a6f79a88ae19f916c9fedffa8c0ca7d7f594a811e0e848d9ca43d270"
     }
   }

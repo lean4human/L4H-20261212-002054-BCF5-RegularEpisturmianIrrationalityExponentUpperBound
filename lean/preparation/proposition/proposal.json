@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b\\ge 2$ be an integer and let $t=t_1t_2\\cdots$ be a one-sided word over the base-$b$ digits. The real number defined by this expansion is\n$$\\xi_{t,b}=\\sum_{n\\ge 1}\\frac{t_n}{b^n}.$$",
+      "id": "digit-expansion",
+      "lean_fragment": "      let xi : ℝ := tsum (fun n : ℕ => ((t n).val : ℝ) / (b : ℝ) ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\Delta=y_1y_2\\cdots$ be a directive word over these digits. For a finite word $w$, write $w^{(+)}$ for the shortest palindrome with prefix $w$. Define $u_0=\\varepsilon$ and $u_{k+1}=(u_k y_{k+1})^{(+)}$ for $k\\ge 0$. The limit of these nested prefixes is the standard episturmian word $c_\\Delta$.",
+      "id": "palindromic-closure",
+      "lean_fragment": "      let isPrefix (w v : List (Fin b)) : Prop :=\n        ∃ tail : List (Fin b), v = w ++ tail\n      let closes (w v : List (Fin b)) : Prop :=\n        isPrefix w v ∧ v.reverse = v ∧\n          ∀ z : List (Fin b), isPrefix w z → z.reverse = z → v.length ≤ z.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $t$ is episturmian with directive word $\\Delta$ if it has the same finite contiguous factors as $c_\\Delta$.",
+      "id": "factor-language",
+      "lean_fragment": "      let occursIn (w : List (Fin b)) (x : ℕ → Fin b) : Prop :=\n        ∃ i : ℕ, ∀ j : Fin w.length, w.get j = x (i + j.val)\n      let occursInCentral (w : List (Fin b)) : Prop :=\n        ∃ (k : ℕ) (pre post : List (Fin b)), central k = pre ++ w ++ post",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write the directive word in maximal constant runs as $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$. The lengths $a_k\\ge 1$ are the partial quotients. The word is regular of period $d\\ge 2$ when $x_1,\\ldots,x_d$ are pairwise distinct and $x_{k+d}=x_k$ for every $k\\ge 1$.",
+      "id": "regular-directive",
+      "lean_fragment": "      2 ≤ d →\n      (∀ k : ℕ, letters (k + d) = letters k) →\n      (∀ i j : ℕ, i < d → j < d → letters i = letters j → i = j) →\n      (∃ M : ℕ, ∀ k : ℕ, 0 < a k ∧ a k ≤ M) →\n      (∀ k j : ℕ, j < a k → delta (runStart k + j) = letters k) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is an integer $M$ such that $1\\le a_k\\le M$ for every $k\\ge 1$.",
+      "id": "uniform-partial-quotients",
+      "lean_fragment": "      (∃ M : ℕ, ∀ k : ℕ, 0 < a k ∧ a k ≤ M) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word is aperiodic, meaning it is not ultimately periodic.",
+      "id": "aperiodicity",
+      "lean_fragment": "      (¬ ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n → t (n + p) = t n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The irrationality exponent $\\mu(\\xi)$ is the supremum of the real $\\rho$ for which $|\\xi-p/q|<q^{-\\rho}$ holds for infinitely many reduced rationals $p/q$ with $q>0$.",
+      "id": "irrationality-exponent",
+      "lean_fragment": "      let mu : ENNReal :=\n        ⨆ (rho : NNReal) (_ : Set.Infinite\n          {r : ℚ | |xi - (r : ℝ)| < Real.rpow (r.den : ℝ) (-(rho : ℝ))}),\n          (rho : ENNReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum of the real $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/(|U|+|V|)\\ge\\rho$. Here $U$ and $V$ are finite words, $V\\ne\\varepsilon$, and $V^e$ is a prefix of $VV\\cdots$ of length at least $|V|$. Both suprema can take the value $+\\infty$.",
+      "id": "diophantine-exponent",
+      "lean_fragment": "      let dio : ENNReal :=\n        ⨆ (rho : NNReal) (_ : ∀ L : ℕ, ∃ u p ell : ℕ,\n          0 < p ∧ p ≤ ell ∧ L ≤ u + ell ∧\n            (∀ j : ℕ, j < ell → t (u + j) = t (u + j % p)) ∧\n            (↑(u + ell) : ℝ) / ↑(u + p) ≥ (rho : ℝ)),\n          (rho : ENNReal)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Proposition 7.3 gives the upper bound $(2K+1)^3(\\operatorname{dio}(t)+1)$ when the number of length-$n$ factors is at most $Kn$ for all sufficiently large $n$, with $K$ an integer. For a regular word of period $d$, the number of factors is $(d-1)n+1$, so $d$ is the least admissible $K$.",
+      "id": "strict-benchmark",
+      "lean_fragment": "        (upperBound b d t delta a : ENNReal) <\n          ((2 * d + 1 : ℕ) : ENNReal) ^ (3 : ℕ) * (dio + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find and prove an explicit improved upper bound $U_b(t)$, which may use the directive data of $t$, for every such regular episturmian word with bounded partial quotients and every allowed base. The estimate must satisfy\n$$\\mu(\\xi_{t,b})\\le U_b(t)<(2d+1)^3\\bigl(\\operatorname{dio}(t)+1\\bigr).$$",
+      "id": "global-upper-bound",
+      "lean_fragment": "      mu ≤ (upperBound b d t delta a : ENNReal) ∧\n        (upperBound b d t delta a : ENNReal) <\n          ((2 * d + 1 : ℕ) : ENNReal) ^ (3 : ℕ) * (dio + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8944d867405f5587590067c2f1fcb9e75f7b0a50",
+  "reading": {
+    "en": {
+      "contribution": "The requested result is an explicit finite bound for every compatible base and every regular word with bounded partial quotients. It must dominate the irrationality exponent and strictly improve the general comparison evaluated at the regular period.",
+      "credit": "Jarkko Peltomäki posed this question in the eighth section of the third arXiv version. The general comparison cites Boris Adamczewski and work he coauthored with Yann Bugeaud. The Sturmian equality is due to Yann Bugeaud and Dong Han Kim.",
+      "motivation": "Regular episturmian digit words relate repetitions of finite blocks to rational approximation. The general linear complexity comparison gives a finite estimate for bounded partial quotients, and the question asks for a sharper one.",
+      "statement": "Let $b\\ge 2$ be an integer and let $t=t_1t_2\\cdots$ be a one-sided word over the base-$b$ digits. The real number defined by this expansion is\n$$\\xi_{t,b}=\\sum_{n\\ge 1}\\frac{t_n}{b^n}.$$\n\nLet $\\Delta=y_1y_2\\cdots$ be a directive word over these digits. For a finite word $w$, write $w^{(+)}$ for the shortest palindrome with prefix $w$. Define $u_0=\\varepsilon$ and $u_{k+1}=(u_k y_{k+1})^{(+)}$ for $k\\ge 0$. The limit of these nested prefixes is the standard episturmian word $c_\\Delta$. The word $t$ is episturmian with directive word $\\Delta$ if it has the same finite contiguous factors as $c_\\Delta$. Write the directive word in maximal constant runs as $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$. The lengths $a_k\\ge 1$ are the partial quotients. The word is regular of period $d\\ge 2$ when $x_1,\\ldots,x_d$ are pairwise distinct and $x_{k+d}=x_k$ for every $k\\ge 1$.\n\nThe irrationality exponent $\\mu(\\xi)$ is the supremum of the real $\\rho$ for which $|\\xi-p/q|<q^{-\\rho}$ holds for infinitely many reduced rationals $p/q$ with $q>0$. The Diophantine exponent $\\operatorname{dio}(t)$ is the supremum of the real $\\rho$ for which $t$ has arbitrarily long prefixes $UV^e$ with $|UV^e|/(|U|+|V|)\\ge\\rho$. Here $U$ and $V$ are finite words, $V\\ne\\varepsilon$, and $V^e$ is a prefix of $VV\\cdots$ of length at least $|V|$. Both suprema can take the value $+\\infty$.\n\nProposition 7.3 gives the upper bound $(2K+1)^3(\\operatorname{dio}(t)+1)$ when the number of length-$n$ factors is at most $Kn$ for all sufficiently large $n$, with $K$ an integer. For a regular word of period $d$, the number of factors is $(d-1)n+1$, so $d$ is the least admissible $K$.\n\nFind and prove an explicit improved upper bound $U_b(t)$, which may use the directive data of $t$, for every such regular episturmian word with bounded partial quotients and every allowed base. The estimate must satisfy\n$$\\mu(\\xi_{t,b})\\le U_b(t)<(2d+1)^3\\bigl(\\operatorname{dio}(t)+1\\bigr).$$\n\nFor period two, the equality $\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$ is known. The requested estimate must also cover the higher periods.",
+      "title": "Improving the irrationality exponent bound for regular episturmian words with bounded partial quotients"
+    },
+    "zh": {
+      "contribution": "所求结果是对每个允许的进制和每个部分商有界的规则词给出明确的有限上界。该估计须至少等于无理性指数，并严格小于以规则周期代入一般比较所得的基准。",
+      "credit": "Jarkko Peltomäki 在第三版预印本第八节提出这项问题。一般比较引自 Boris Adamczewski 以及他与 Yann Bugeaud 合著的工作。斯图姆词的精确等式由 Yann Bugeaud 和 Dong Han Kim 证明。",
+      "motivation": "规则上斯图姆数字词把有限词块的重复与有理数逼近联系起来。部分商有界时，线性因子复杂度给出有限上界，原问题要求进一步收紧该估计。",
+      "statement": "设 $b\\ge 2$ 为整数，$t=t_1t_2\\cdots$ 是由 $b$ 进制数字组成的单侧无限词。该数字展开定义实数\n$$\\xi_{t,b}=\\sum_{n\\ge 1}\\frac{t_n}{b^n}.$$\n\n设 $\\Delta=y_1y_2\\cdots$ 是由这些数字组成的指令词。对有限词 $w$，以 $w^{(+)}$ 表示以 $w$ 为前缀的最短回文。令 $u_0=\\varepsilon$，并对 $k\\ge 0$ 令 $u_{k+1}=(u_k y_{k+1})^{(+)}$。这些逐步延长的前缀的极限是标准上斯图姆词 $c_\\Delta$。如果 $t$ 与 $c_\\Delta$ 的有限连续因子集合相同，就称 $t$ 是指令词为 $\\Delta$ 的上斯图姆词。把指令词按极大的同字母连续段写成 $\\Delta=x_1^{a_1}x_2^{a_2}\\cdots$。段长 $a_k\\ge 1$ 称为部分商。如果 $x_1,\\ldots,x_d$ 两两不同且对每个 $k\\ge 1$ 都有 $x_{k+d}=x_k$，就称该词为周期 $d\\ge 2$ 的规则上斯图姆词。\n\n无理性指数 $\\mu(\\xi)$ 是使 $|\\xi-p/q|<q^{-\\rho}$ 对无穷多个既约有理数 $p/q$ 成立的实数 $\\rho$ 的上确界，其中 $q>0$。丢番图指数 $\\operatorname{dio}(t)$ 是使 $t$ 有任意长的前缀 $UV^e$ 满足 $|UV^e|/(|U|+|V|)\\ge\\rho$ 的实数 $\\rho$ 的上确界。这里 $U$ 和 $V$ 是有限词，$V\\ne\\varepsilon$，而 $V^e$ 是 $VV\\cdots$ 中长度至少为 $|V|$ 的前缀。两个上确界都允许取值 $+\\infty$。\n\n命题 7.3 给出的上界为 $(2K+1)^3(\\operatorname{dio}(t)+1)$，其条件是存在整数 $K$，使所有充分大的 $n$ 对应的长度为 $n$ 的因子数至多为 $Kn$。周期为 $d$ 的规则词有 $(d-1)n+1$ 个长度为 $n$ 的因子，因此最小的可用整数 $K$ 为 $d$。\n\n对部分商有界的每个此类规则上斯图姆词及每个允许的基数，给出并证明一个明确的改进上界 $U_b(t)$。估计式可以使用该词的指令数据，并须满足\n$$\\mu(\\xi_{t,b})\\le U_b(t)<(2d+1)^3\\bigl(\\operatorname{dio}(t)+1\\bigr).$$\n\n周期为二时，等式 $\\mu(\\xi_{t,b})=\\operatorname{dio}(t)$ 已知。所求估计还须覆盖更高周期。",
+      "title": "改进部分商有界的规则上斯图姆词的无理性指数上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-002054-BCF5-RegularEpisturmianIrrationalityExponentUpperBound",
+  "review_scope": {
+    "boundary_cases": "The lowest period and base are two. The initial word can be empty and the period block is nonempty. The central-word indexing shift and dropping negative thresholds preserve the definitions.",
+    "correspondence": {
+      "conclusion": "A finite upper estimate must dominate the irrationality exponent and be strictly below the cubic comparison with the period substituted.",
+      "correspondence": "The source starts its central-word index at one. The manuscript and target start at zero. The finite digit type realizes the actual digit values, and modular indexing expresses an initial word followed by a fractional power.",
+      "definitions": "The target implements the digit real, iterative palindromic closure, factor language, compressed regular directive, partial quotients and both exponents.",
+      "hypotheses": "Every compatible integer base and every aperiodic episturmian digit word with a regular directive of period at least two and one bound on all positive partial quotients are covered.",
+      "reviewer": "site-review-bDugR9xBgClaJ8q5eAVp9PCs8tTDHMbuyZX_JfdWXr4",
+      "scope": "The witness may depend on the digit word and directive data. Lean checks existence of a single witness function satisfying both inequalities on the domain. The frozen manuscript asks the solver to supply an explicit estimate.",
+      "source_statement": "Peltomäki asks in Problem Eight dot Eight for an upper bound for the irrationality exponent of a regular episturmian word with bounded partial quotients that improves Proposition Seven dot Three."
+    },
+    "dependencies": "The original question uses Proposition Seven dot Three as benchmark. Theorems Six dot Six and Seven dot Five give finiteness and the factor count. Proposition Seven dot Six supplies the known period-two case.",
+    "domains": "Bases, periods and run lengths are natural numbers. Digits have values below the base. Approximation uses real error and reduced rationals. The exponents allow infinity.",
+    "nonvacuity": "Fibonacci and Tribonacci are source examples of periods two and three with every partial quotient equal to one in bases two and three, respectively.",
+    "preparer": "site-publication-8944d867405f5587590067c2f1fcb9e75f7b0a50",
+    "reviewer": "site-review-bDugR9xBgClaJ8q5eAVp9PCs8tTDHMbuyZX_JfdWXr4",
+    "source_sha256": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd",
+    "target_digest": "09e63140a6f79a88ae19f916c9fedffa8c0ca7d7f594a811e0e848d9ca43d270"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jarkko Peltomäki"
+    ],
+    "locator": "Section Eight, Problem Eight dot Eight, printed page forty-six of the third arXiv version.",
+    "path": "README.md",
+    "prior_credit": "Peltomäki states the general comparison in Proposition Seven dot Three, citing Adamczewski and Bugeaud. His Theorem Seven dot Five gives finiteness for regular words with bounded partial quotients. Bugeaud and Kim obtain the exact equality for Sturmian words, quoted in Proposition Seven dot Six.",
+    "revision": "8944d867405f5587590067c2f1fcb9e75f7b0a50",
+    "sha256": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd"
+  },
+  "source_digest": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd",
+  "sources": {
+    "README.md": {
+      "sha256": "7b531d4360e76d120491903f4513abb6c00081bca7991649d53f5f934d0b33fd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ upperBound : (b : ℕ) → ℕ → (ℕ → Fin b) → (ℕ → Fin b) → (ℕ → ℕ) → NNReal,\n    ∀ (b d : ℕ) (t delta letters : ℕ → Fin b) (a : ℕ → ℕ)\n      (central : ℕ → List (Fin b)),\n      let runStart : ℕ → ℕ := Nat.rec 0 (fun k s => s + a k)\n      let isPrefix (w v : List (Fin b)) : Prop :=\n        ∃ tail : List (Fin b), v = w ++ tail\n      let closes (w v : List (Fin b)) : Prop :=\n        isPrefix w v ∧ v.reverse = v ∧\n          ∀ z : List (Fin b), isPrefix w z → z.reverse = z → v.length ≤ z.length\n      let occursIn (w : List (Fin b)) (x : ℕ → Fin b) : Prop :=\n        ∃ i : ℕ, ∀ j : Fin w.length, w.get j = x (i + j.val)\n      let occursInCentral (w : List (Fin b)) : Prop :=\n        ∃ (k : ℕ) (pre post : List (Fin b)), central k = pre ++ w ++ post\n      let xi : ℝ := tsum (fun n : ℕ => ((t n).val : ℝ) / (b : ℝ) ^ (n + 1))\n      let mu : ENNReal :=\n        ⨆ (rho : NNReal) (_ : Set.Infinite\n          {r : ℚ | |xi - (r : ℝ)| < Real.rpow (r.den : ℝ) (-(rho : ℝ))}),\n          (rho : ENNReal)\n      let dio : ENNReal :=\n        ⨆ (rho : NNReal) (_ : ∀ L : ℕ, ∃ u p ell : ℕ,\n          0 < p ∧ p ≤ ell ∧ L ≤ u + ell ∧\n            (∀ j : ℕ, j < ell → t (u + j) = t (u + j % p)) ∧\n            (↑(u + ell) : ℝ) / ↑(u + p) ≥ (rho : ℝ)),\n          (rho : ENNReal)\n      2 ≤ b →\n      2 ≤ d →\n      (∀ k : ℕ, letters (k + d) = letters k) →\n      (∀ i j : ℕ, i < d → j < d → letters i = letters j → i = j) →\n      (∃ M : ℕ, ∀ k : ℕ, 0 < a k ∧ a k ≤ M) →\n      (∀ k j : ℕ, j < a k → delta (runStart k + j) = letters k) →\n      central 0 = [] →\n      (∀ k : ℕ, closes (central k ++ [delta k]) (central (k + 1))) →\n      (∀ w : List (Fin b), occursIn w t ↔ occursInCentral w) →\n      (¬ ∃ N p : ℕ, 0 < p ∧ ∀ n : ℕ, N ≤ n → t (n + p) = t n) →\n      mu ≤ (upperBound b d t delta a : ENNReal) ∧\n        (upperBound b d t delta a : ENNReal) <\n          ((2 * d + 1 : ℕ) : ENNReal) ^ (3 : ℕ) * (dio + 1)\n",
+    "state": "preparing",
+    "target_digest": "09e63140a6f79a88ae19f916c9fedffa8c0ca7d7f594a811e0e848d9ca43d270"
+  },
+  "target_id": "proposition"
+}
